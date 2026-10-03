@@ -2,5 +2,5 @@
 (function () {
   window.__appReady = false;
   var f = window.__bootFail;
-  if (f) f('<b>Tarayıcınız çok eski.</b><br>Bu siteyi kullanmak için Chrome, Edge, Firefox veya Safari\'nin güncel bir sürümünü yükleyin.');
+  if (f) f('<b>Tarayıcınız çok çok çokeski.</b><br>Bu siteyi kullanmak için Chrome, Edge, Firefox veya Safari\'nin güncel bir sürümünü yükleyin.');
 })();
