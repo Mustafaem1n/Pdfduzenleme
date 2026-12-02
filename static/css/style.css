@@ -32,6 +32,7 @@
   --shadow-lg: 0 8px 28px rgba(0,0,0,.16);
   --radius: 6px;
   --on-accent: #ffffff;
+  --page-accent: #2f5d8a; /* PDF sayfasının (her zaman beyaz) üstünde çizilenler: temadan bağımsız */
   color-scheme: light;
 }
 /* Koyu tema: sistem ayarı (kullanıcı açık temayı seçmediyse) veya elle seçim */
@@ -330,10 +331,10 @@ main.is-editor { overflow: hidden; }
 .linebox { pointer-events: none; border-radius: 2px; }
 .editor[data-tool=edittext] .linebox { background: rgba(47,93,138,.06); }
 .linebox.hover { background: rgba(47,93,138,.15) !important; outline: 1px solid rgba(47,93,138,.6); }
-.selbox { border: 1.5px solid var(--accent); pointer-events: none; border-radius: 2px; }
+.selbox { border: 1.5px solid var(--page-accent); pointer-events: none; border-radius: 2px; }
 .selbox.grab { pointer-events: auto; touch-action: none; cursor: move; }
-.handle { position: absolute; background: #fff; border: 1.5px solid var(--accent); border-radius: 2px; pointer-events: auto; cursor: nwse-resize; touch-action: none; }
-.preview-rect { border: 1px dashed #2f5d8a; pointer-events: none; }
+.handle { position: absolute; background: #fff; border: 1.5px solid var(--page-accent); border-radius: 2px; pointer-events: auto; cursor: nwse-resize; touch-action: none; }
+.preview-rect { border: 1px dashed var(--page-accent); pointer-events: none; }
 .preview-rect.whiteout { background: rgba(255,255,255,.92); border-color: #999; }
 
 /* modal */
