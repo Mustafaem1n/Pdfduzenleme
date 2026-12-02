@@ -10,9 +10,6 @@ export const GROUPS = [
   { title: 'Optimize & Güvenlik', items: ['compress', 'ocr', 'encrypt', 'decrypt', 'flatten', 'repair', 'info'] },
 ];
 
-const POPULAR = ['editor', 'merge', 'compress', 'to-docx', 'split', 'redact'];
-const NEW = new Set(['crop', 'redact', 'nup', 'remove-blank', 'to-excel', 'to-text', 'extract-images', 'flatten', 'repair', 'info']);
-
 export const ALL = {
   editor: { title: 'PDF Düzenle', icon: 'edit', desc: 'Yazıları değiştir/sil, metin ekle, beyaz silgi, fosforlu kalem, çizim, imza.' },
   ...TOOLS,
@@ -67,18 +64,17 @@ function buildThemeSwitch() {
 }
 
 // ------------------------------------------------------------------ ana sayfa
-function card(id) {
+function row(id) {
   const t = ALL[id];
-  return h('a', { class: 'card' + (id === 'editor' ? ' featured' : ''), href: '#' + id, 'data-id': id },
-    h('div', { class: 'card-icon', html: icon(t.icon, 24) }),
-    h('div', {},
-      h('div', { class: 'card-title' }, t.title, NEW.has(id) ? h('span', { class: 'badge' }, 'Yeni') : ''),
-      h('div', { class: 'card-desc' }, t.desc)));
+  return h('li', {},
+    h('a', { class: 'tool-row', href: '#' + id, 'data-id': id },
+      h('span', { class: 'tool-row-title' }, t.title),
+      h('span', { class: 'tool-row-desc' }, t.desc)));
 }
 
 function home(main) {
-  const search = h('input', { type: 'search', class: 'search', placeholder: 'Araç ara: birleştir, word, imza, sıkıştır…', 'aria-label': 'Araç ara', autocomplete: 'off', enterkeyhint: 'go' });
-  const sections = GROUPS.map((g) => h('section', { class: 'tool-group' }, h('h2', {}, g.title), h('div', { class: 'cards' }, ...g.items.map(card))));
+  const search = h('input', { type: 'search', class: 'search', placeholder: 'Araç ara (birleştir, word, imza…)', 'aria-label': 'Araç ara', autocomplete: 'off', enterkeyhint: 'go' });
+  const sections = GROUPS.map((g) => h('section', { class: 'tool-group' }, h('h2', {}, g.title), h('ul', { class: 'tool-list' }, ...g.items.map(row))));
   const empty = h('p', { class: 'muted empty', hidden: true }, 'Aramanızla eşleşen bir araç bulunamadı.');
 
   search.addEventListener('input', () => {
@@ -86,10 +82,10 @@ function home(main) {
     let any = false;
     for (const sec of sections) {
       let vis = 0;
-      for (const c of $$('.card', sec)) {
+      for (const c of $$('.tool-row', sec)) {
         const t = ALL[c.dataset.id];
         const ok = !q || trLower(`${t.title} ${t.desc} ${c.dataset.id}`).includes(q);
-        c.hidden = !ok;
+        c.parentElement.hidden = !ok;
         if (ok) vis++;
       }
       sec.hidden = !vis;
@@ -98,24 +94,17 @@ function home(main) {
     empty.hidden = any;
   });
   search.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { const first = $$('.card', main).find((c) => !c.hidden && !c.closest('[hidden]')); if (first) location.hash = first.getAttribute('href'); }
+    if (e.key === 'Enter') { const first = $$('.tool-row', main).find((c) => !c.closest('[hidden]')); if (first) location.hash = first.getAttribute('href'); }
   });
 
-  const toolCount = Object.keys(ALL).length;
   main.append(h('div', { class: 'home' },
-    h('section', { class: 'hero' },
-      h('h1', {}, 'PDF dosyalarınız için ', h('span', { class: 'grad' }, 'ihtiyacınız olan her şey')),
-      h('p', { class: 'lead' }, `Düzenleyin, birleştirin, dönüştürün, sansürleyin ve imzalayın. ${toolCount} araç, tamamen ücretsiz, kayıt gerekmez.`),
-      h('div', { class: 'search-wrap' }, h('span', { class: 'search-ic', html: icon('search', 18) }), search),
-      h('div', { class: 'chips' }, ...POPULAR.map((id) => h('a', { class: 'chip', href: '#' + id, html: icon(ALL[id].icon, 15) + ALL[id].title })))),
+    h('section', { class: 'intro' },
+      h('h1', {}, 'PDF araçları'),
+      h('p', { class: 'lead' }, 'Dosyalarınız tarayıcınızda işlenir, hiçbir sunucuya yüklenmez. Hesap gerekmez.'),
+      h('div', { class: 'search-wrap' }, h('span', { class: 'search-ic', html: icon('search', 18) }), search)),
     ...sections,
     empty,
-    h('section', { class: 'why' },
-      ...[
-        ['shield', 'Dosyalarınız cihazınızda kalır', 'Tüm işlemler tarayıcınızda yapılır. Dosyalar hiçbir sunucuya yüklenmez, kimse göremez.'],
-        ['bolt', 'Kurulum ve hesap gerekmez', 'Hesap açmanız ya da program yüklemeniz gerekmez. Sayfa bir kez yüklendikten sonra internetsiz de çalışır.'],
-        ['phone', 'Her cihazda çalışır', 'Bilgisayar, tablet ve telefonda kullanılabilir. İsterseniz ana ekrana uygulama olarak ekleyebilirsiniz.'],
-      ].map(([ic, t, d]) => h('div', { class: 'why-item' }, h('div', { class: 'card-icon', html: icon(ic, 22) }), h('div', {}, h('b', {}, t), h('p', { class: 'muted' }, d))))),
+    h('p', { class: 'home-note muted' }, 'Site bir kez açıldıktan sonra internetsiz de çalışır; telefonda ana ekrana ekleyebilirsiniz.'),
     h('footer', { class: 'site-foot muted' }, `© ${new Date().getFullYear()} PDF Düzenleyici · Dosyalarınız cihazınızdan çıkmaz.`)));
 
   if (window.matchMedia && window.matchMedia('(hover: hover) and (min-width: 861px)').matches) search.focus({ preventScroll: true });
