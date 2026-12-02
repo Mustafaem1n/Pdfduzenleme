@@ -1,6 +1,6 @@
 /* PDF Düzenleyici hizmet çalışanı: site bir kez açıldıktan sonra internetsiz de çalışır,
    "ana ekrana ekle" ile uygulama gibi kurulabilir. Kütüphaneler ve yazı tipleri ilk kullanıldıklarında önbelleğe alınır. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `shell-${VERSION}`;
 const VENDOR = `vendor-${VERSION}`;
 const SHELL_FILES = [
